@@ -3,5 +3,8 @@
   "private": true,
   "scripts": {
     "start": "node server.js"
+  },
+  "devDependencies": {
+    "@dif.sh/cli": "^0.14.0"
   }
 }
