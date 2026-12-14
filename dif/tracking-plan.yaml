@@ -1,0 +1,89 @@
+# Events this app sends to dif analytics.
+# dif validate checks experiment metrics against this list.
+# All events go through window.track() in js/tracking.js, which forwards
+# them to window.dif.track() with only the props listed here.
+events:
+  - name: add_to_cart
+    kind: product
+    where: js/app.js addToCart (product page, product cards)
+    props:
+      product_id: string
+      category: string
+      quantity: number
+  - name: remove_from_cart
+    kind: product
+    where: js/app.js cart page, remove button
+    props:
+      product_id: string
+  - name: update_cart_quantity
+    kind: product
+    where: js/app.js cart page, quantity input
+    props:
+      product_id: string
+      quantity: number
+  - name: view_item
+    kind: product
+    where: js/app.js product page load
+    props:
+      product_id: string
+      category: string
+  - name: select_item
+    kind: product
+    where: js/app.js product card links (data-track)
+    props:
+      product_id: string
+      list: string
+  - name: view_item_list
+    kind: product
+    where: js/app.js shop page load
+    props:
+      list: string
+      item_count: number
+  - name: filter_category
+    kind: product
+    where: js/app.js shop page category filter
+    props:
+      category: string
+  - name: view_cart
+    kind: product
+    where: js/app.js cart page load
+    props:
+      item_count: number
+  - name: begin_checkout
+    kind: product
+    where: js/app.js cart page, checkout button
+    props:
+      item_count: number
+  - name: newsletter_signup
+    kind: marketing
+    where: js/app.js home page newsletter form
+    props:
+      location: string
+  - name: contact_submit
+    kind: marketing
+    where: js/app.js contact form submit
+    props:
+      topic: string
+  - name: hero_cta_click
+    kind: marketing
+    where: index.html hero buttons (data-track)
+    props:
+      label: string
+  - name: about_cta_click
+    kind: marketing
+    where: about.html "Say hello" button (data-track)
+    props: []
+  - name: view_all_click
+    kind: marketing
+    where: index.html "View all" link (data-track)
+    props: []
+  - name: nav_click
+    kind: marketing
+    where: js/app.js header nav links (data-track)
+    props:
+      label: string
+  - name: continue_shopping
+    kind: product
+    where: js/app.js product page and empty cart (data-track)
+    props:
+      from: string
